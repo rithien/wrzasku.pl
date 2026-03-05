@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wrzasku GSF Liga 3 - Path of Exile: Mirage</title>
+    <meta name="description"
+        content="Dołącz do trzeciej edycji Prywatnej Ligi GSF streamera Wrzasku w najnowszym rozszerzeniu Path of Exile: Mirage (3.28).">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://wrzasku.pl/liga.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://wrzasku.pl/liga.html">
+    <meta property="og:title" content="Wrzasku GSF Liga 3 - Path of Exile: Mirage">
+    <meta property="og:description"
+        content="Dołącz do trzeciej edycji Prywatnej Ligi GSF streamera Wrzasku w najnowszym rozszerzeniu Path of Exile: Mirage (3.28).">
+    <meta property="og:image" content="https://wrzasku.pl/liga/Mirage_HighResKeyArt.webp">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://wrzasku.pl/liga.html">
+    <meta property="twitter:title" content="Wrzasku GSF Liga 3 - Path of Exile: Mirage">
+    <meta property="twitter:description"
+        content="Dołącz do trzeciej edycji Prywatnej Ligi GSF streamera Wrzasku w najnowszym rozszerzeniu Path of Exile: Mirage (3.28).">
+    <meta property="twitter:image" content="https://wrzasku.pl/liga/Mirage_HighResKeyArt.webp">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Outfit:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=3">
+
+    <style>
+        .league-hero {
+            text-align: center;
+            padding-top: 1rem;
+            position: relative;
+        }
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .league-logo {
+            max-width: 400px;
+            width: 100%;
+            margin: 0 auto 2rem;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.4));
+            animation: logoFloat 6s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .league-art {
+            width: 100%;
+            border-radius: 12px;
+            border: 2px solid var(--poe-gold);
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            object-fit: cover;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            padding: 2.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(212,175,55,0.15);
+        }
+
+        .info-card i {
+            font-size: 3rem;
+            color: var(--poe-accent);
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 10px rgba(180,56,34,0.5));
+        }
+
+        .info-card h3 {
+            color: var(--poe-gold);
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+        }
+        
+        .info-card p {
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .info-card img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+        
+        .info-card:hover img {
+            border-color: var(--poe-gold);
+        }
+
+        .rules-list {
+            text-align: left;
+            margin-top: 1.5rem;
+            padding-left: 1.5rem;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        .rules-list li {
+            margin-bottom: 0.8rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+        
+        .rules-list li strong {
+            color: var(--poe-gold);
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-discord {
+            background: linear-gradient(135deg, var(--discord-color) 0%, var(--discord-hover) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(88, 101, 242, 0.4);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .btn-discord:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(88, 101, 242, 0.6);
+            color: white;
+        }
+        
+        .nav-back {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .countdown-section {
+            text-align: center;
+            margin-bottom: 3rem;
+            width: 100%;
+        }
+
+        .countdown-container {
+            background-image: url('liga/timer.webp');
+            background-size: cover;
+            background-position: center top;
+            border-radius: 12px;
+            border: 2px solid var(--poe-gold);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            padding: 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            min-height: 480px; /* To make room for the background image text */
+        }
+
+        .countdown-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 20%);
+            z-index: 1;
+        }
+
+        .countdown-timer {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            gap: 15px; /* Adjust gap to match the background boxes */
+            justify-content: center;
+            flex-wrap: nowrap;
+            margin-bottom: 2.8rem; /* Push up slightly higher into the boxes */
+            margin-left: -19px; /* Shift further left to center over the boxes */
+        }
+
+        .time-block {
+            width: 140px; /* Slight increase to spread the outer numbers perfectly */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        .time-block:nth-child(1) {
+            margin-left: 18px; /* Move first block a bit more to the right */
+        }
+        
+        .time-block:nth-child(2) {
+            margin-left: 2px; /* Move second block just slightly to the right */
+        }
+
+        .time-value {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--poe-gold);
+            line-height: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.9), 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .countdown-section {
+                container-type: inline-size;
+            }
+            .countdown-container {
+                min-height: unset;
+                aspect-ratio: 704 / 480;
+                padding: 6.82cqi 4.55cqi;
+            }
+            .countdown-timer {
+                gap: 2.13cqi;
+                margin-bottom: 6.36cqi;
+                margin-left: -2.70cqi;
+            }
+            .time-block {
+                width: 19.89cqi;
+            }
+            .time-block:nth-child(1) {
+                margin-left: 1.14cqi;
+            }
+            .time-block:nth-child(2) {
+                margin-left: 0.28cqi;
+            }
+            .time-value {
+                font-size: 5cqi;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PoE Parallax Background -->
+    <div class="parallax-bg" id="parallax-bg"></div>
+    <div class="embers-container" id="embers"></div>
+
+    <!-- Background Elements for aesthetics -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <main class="container">
+        
+        <div class="nav-back hidden">
+            <a href="index.html" class="btn btn-outline" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">
+                <i class="fa-solid fa-arrow-left"></i> Powrót do strony głównej
+            </a>
+        </div>
+
+        <!-- Hero Section -->
+        <header class="league-hero section hidden">
+            <img src="liga/Mirage_Logo.webp" alt="Path of Exile: Mirage Logo" class="league-logo">
+            <h1 class="title" style="font-size: 3.5rem;">Prywatna Liga GSF #3</h1>
+            <p class="subtitle">Zjednoczmy siły w nowym dodatku!</p>
+            <p class="bio">
+                Nadszedł czas na trzecią edycję naszej grupowej rozgrywki! Dołącz do mnie i naszej wspaniałej społeczności w nadchodzącym rozszerzeniu <strong>Path of Exile: Mirage</strong>. 
+                Sprawdźmy razem nowe mechaniki, zmierzmy się z wyzwaniami w grupie i przeżyjmy niesamowitą przygodę na własnych zasadach (Group Self Found).
+            </p>
+        </header>
+
+        <!-- Countdown Section -->
+        <section class="section countdown-section hidden">
+            <a href="https://www.pathofexile.com/mirage" target="_blank" style="text-decoration: none; display: block; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.01)'" onmouseout="this.style.transform='scale(1)'">
+                <div class="countdown-container">
+                    <div class="countdown-timer" id="league-countdown">
+                        <div class="time-block">
+                            <span class="time-value" id="cd-days">00</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="time-value" id="cd-hours">00</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="time-value" id="cd-minutes">00</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="time-value" id="cd-seconds">00</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </section>
+
+        <!-- Details Section -->
+        <section class="section hidden">
+            <h2 class="section-title">Dlaczego warto dołączyć?</h2>
+            <div class="info-grid">
+                <div class="glass-card info-card">
+                    <i class="fa-solid fa-users"></i>
+                    <h3>Współpraca i Ekonomia</h3>
+                    <p>W trybie GSF gramy i handlujemy wyłącznie między sobą. Zamknięta ekonomia sprawia, że każdy unikatowy drop ma ogromne znaczenie, a znalezienie cennego przedmiotu dla członka gildii budzi prawdziwe emocje!</p>
+                    <img src="liga/Cinematic_EmpoweredLeagueHourglass.webp" alt="Empowered League Hourglass">
+                </div>
+                
+                <div class="glass-card info-card">
+                    <i class="fa-solid fa-map"></i>
+                    <h3>Eksploracja Mirage</h3>
+                    <p>Wspólnie odkryjemy sekrety pustyni. Będziemy walczyć z potężnymi Djinnami i manipulować czasem używając astralnych węzłów. Rozpracuj nową zawartość dodatku z doświadczonymi graczami.</p>
+                    <img src="liga/DjinnEncounter.webp" alt="Djinn Encounter">
+                </div>
+
+                <div class="glass-card info-card">
+                    <i class="fa-solid fa-trophy"></i>
+                    <h3>Przyjazna Rywalizacja</h3>
+                    <p>Mimo iż głównym celem jest współpraca i dobra zabawa, nic nie stoi na przeszkodzie, by ścigać się o to, kto pierwszy zdobędzie kluczowe przedmioty czy pokona najtrudniejszych bossów! Pokaż, na co cię stać.</p>
+                    <img src="liga/Cinematic_SareshEmerge.webp" alt="Boss Saresh">
+                </div>
+            </div>
+        </section>
+
+        <!-- Rules Section -->
+        <section class="section hidden">
+            <h2 class="section-title">Zasady Ligi i Zapisy</h2>
+            <div class="glass-card schedule-card">
+                <div style="display: flex; flex-direction: column;">
+                    <div>
+                        <h3 style="color: var(--poe-gold); font-size: 1.8rem; margin-bottom: 1rem;"><i class="fa-solid fa-scroll"></i> Podstawowe Informacje</h3>
+                        <p style="color: var(--text-primary); font-size: 1.1rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);">Nasza liga to idealne miejsce dla każdego, niezależnie od doświadczenia w Path of Exile. Szanujemy się nawzajem i wspólnie budujemy potęgę naszej społeczności.</p>
+                        <ul class="rules-list">
+                            <li><strong>Start Ligi:</strong> Równocześnie ze startem dodatku PoE: Mirage na PC. Bądź z nami od pierwszych minut!</li>
+                            <li><strong>Limit Graczy:</strong> Zaczynamy od bazowego limitu, ale będziemy dokupywać sloty z crowdfundingu zorganizowanego przez społeczność na serwerze Discord.</li>
+                            <li><strong>Zasada GSF:</strong> Dzielimy się zdobyczami, które nie są nam potrzebne w buildzie. Wystawiamy przedmioty w zakładkach gildii i pomagamy sobie sprzętowo.</li>
+                            <li><strong>Społeczność:</strong> Zależy nam na przyjaznej, bezstresowej atmosferze bez toksyczności. Gracze psujący zabawę innym będą na bieżąco usuwani z ligi.</li>
+                        </ul>
+                    </div>
+                    <div class="action-buttons">
+                        <a href="#" class="btn btn-outline" onclick="event.preventDefault(); alert('Link zostanie udostępniony wkrótce na serwerze Discord!');">
+                            <i class="fa-solid fa-link"></i> Link do Prywatnej Ligi
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; <span id="year"></span> Wrzasku. Wszelkie prawa zastrzeżone.</p>
+    </footer>
+
+    <script src="script.js?v=3"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // PoE Mirage Launch Date: March 6, 2026, 11:00 AM PST (19:00:00 UTC)
+            const launchDate = new Date(Date.UTC(2026, 2, 6, 19, 0, 0)).getTime();
+
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minutesEl = document.getElementById('cd-minutes');
+            const secondsEl = document.getElementById('cd-seconds');
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = launchDate - now;
+
+                if (distance < 0) {
+                    daysEl.innerText = "00";
+                    hoursEl.innerText = "00";
+                    minutesEl.innerText = "00";
+                    secondsEl.innerText = "00";
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                if (daysEl && hoursEl && minutesEl && secondsEl) {
+                    daysEl.innerText = days.toString().padStart(2, '0');
+                    hoursEl.innerText = hours.toString().padStart(2, '0');
+                    minutesEl.innerText = minutes.toString().padStart(2, '0');
+                    secondsEl.innerText = seconds.toString().padStart(2, '0');
+                }
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        });
+    </script>
+</body>
+
+</html>

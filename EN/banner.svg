@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+  <defs>
+    <!-- Delikatna mgla w centrum w kolorach z Twojego CSS poe-accent i poe-gold, przechodzi do pelnej przezroczystosci -->
+    <radialGradient id="mirageCenterGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#b43822" stop-opacity="0.15" />
+      <stop offset="60%" stop-color="#d4af37" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#050505" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Zloty blask dla napisow -->
+    <filter id="goldGlowMirage" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feComponentTransfer in="blur" result="glow1">
+        <feFuncA type="linear" slope="1.5"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="glow1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Mieszany blask portalu czerwien b43822 i fiolet 7b2cbf -->
+    <filter id="redPurpleGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&amp;family=Outfit:wght@300;400;600;800&amp;display=swap');
+    /* Unikalne nazwy animacji */
+    @keyframes mirageRotateR {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes mirageRotateL {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes miragePulseText {
+      0%, 100% { opacity: 0.85; transform: scale(1); filter: drop-shadow(0 0 10px rgba(212,175,55,0.4)); }
+      50% { opacity: 1; transform: scale(1.02); filter: drop-shadow(0 0 25px rgba(212,175,55,0.8)); }
+    }
+    @keyframes mirageFloatUp {
+      0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+      20% { opacity: 0.8; }
+      80% { opacity: 0.8; }
+      100% { transform: translateY(-150px) translateX(20px); opacity: 0; }
+    }
+    
+    .m-ring-outer {
+      transform-origin: 400px 170px;
+      animation: mirageRotateR 25s linear infinite;
+    }
+    .m-ring-inner {
+      transform-origin: 400px 170px;
+      animation: mirageRotateL 15s linear infinite;
+    }
+    
+    .m-title-text {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      letter-spacing: 12px;
+      animation: miragePulseText 4s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .m-poe-text {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 4px;
+      font-weight: 700;
+    }
+    .m-main-text {
+      font-family: 'Cinzel', serif;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .m-quote-text {
+      font-family: 'Outfit', sans-serif;
+      font-style: italic;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+    
+    /* Hover przycisku identyczny jak w Twoim klasie btn-outline */
+    .m-btn-group {
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transform-origin: 100px 24px;
+    }
+    .m-btn-group:hover {
+      transform: scale(1.05);
+    }
+    .m-btn-group:hover .m-btn-bg {
+      fill: #d4af37;
+      fill-opacity: 1;
+    }
+    .m-btn-group:hover .m-btn-text {
+      fill: #000;
+    }
+    
+    .m-spark { animation: mirageFloatUp 4s ease-in infinite; }
+  </style>
+
+  <!-- Mgla tla transparentna -->
+  <rect width="100%" height="100%" fill="url(#mirageCenterGlow)" />
+
+  <!-- Iskry dopasowane hexami do Twoich embers z JS -->
+  <g>
+    <circle cx="200" cy="350" r="2.5" fill="#d4af37" class="m-spark" style="animation-delay: 0s; animation-duration: 4s;" filter="url(#goldGlowMirage)" />
+    <circle cx="600" cy="380" r="1.5" fill="#ff5e00" class="m-spark" style="animation-delay: 1s; animation-duration: 5s;" filter="url(#goldGlowMirage)" />
+    <circle cx="350" cy="320" r="3"   fill="#d4af37" class="m-spark" style="animation-delay: 2s; animation-duration: 3.5s;" filter="url(#goldGlowMirage)" />
+    <circle cx="450" cy="360" r="2"   fill="#b43822" class="m-spark" style="animation-delay: 0.5s; animation-duration: 4.5s;" filter="url(#goldGlowMirage)" />
+    <circle cx="700" cy="340" r="2"   fill="#d4af37" class="m-spark" style="animation-delay: 1.5s; animation-duration: 6s;" filter="url(#goldGlowMirage)" />
+    <circle cx="100" cy="300" r="1.5" fill="#ff5e00" class="m-spark" style="animation-delay: 0.8s; animation-duration: 5.5s;" filter="url(#goldGlowMirage)" />
+  </g>
+
+  <!-- Krag portalu z wpleciona czerwienia z poe-accent -->
+  <g filter="url(#redPurpleGlow)" opacity="0.65">
+    <circle cx="400" cy="170" r="130" stroke="#7b2cbf" stroke-width="2" fill="none" class="m-ring-outer" stroke-dasharray="20 10 5 10" />
+    <circle cx="400" cy="170" r="115" stroke="#b43822" stroke-width="1.5" fill="none" class="m-ring-inner" stroke-dasharray="10 20 30 10" opacity="0.9"/>
+    <circle cx="400" cy="170" r="100" stroke="#d4af37" stroke-width="2" fill="none" class="m-ring-outer" stroke-dasharray="2 15" opacity="0.7" />
+  </g>
+
+  <text x="400" y="80" text-anchor="middle" fill="#a1a1aa" font-size="18" class="m-poe-text">PATH OF EXILE</text>
+  
+  <text x="404" y="160" text-anchor="middle" fill="#d4af37" font-size="75" class="m-title-text" filter="url(#goldGlowMirage)">MIRAGE</text>
+  <text x="400" y="160" text-anchor="middle" fill="#fff" font-size="75" class="m-title-text" style="text-shadow: 0px 4px 10px rgba(0,0,0,0.9);">MIRAGE</text>
+
+  <text x="400" y="230" text-anchor="middle" fill="#e2e8f0" font-size="28" class="m-main-text" style="text-shadow: 0 4px 10px rgba(0,0,0,0.5);">PRIVATE LEAGUE</text>
+  <text x="400" y="265" text-anchor="middle" fill="#a1a1aa" font-size="16" class="m-quote-text">"What is your wish, Exile?"</text>
+
+  <a href="liga.html" target="_parent" style="text-decoration: none;">
+    <g transform="translate(300, 305)">
+      <g class="m-btn-group">
+        <rect x="0" y="0" width="200" height="48" rx="4" fill="#000" fill-opacity="0.5" stroke="#d4af37" stroke-width="1.5" class="m-btn-bg" />
+        <text x="100" y="29" text-anchor="middle" fill="#d4af37" font-size="16" font-weight="600" class="m-main-text m-btn-text">MORE..</text>
+      </g>
+    </g>
+  </a>
+</svg>
